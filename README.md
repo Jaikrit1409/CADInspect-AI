@@ -2,7 +2,7 @@
 
 CADInspect AI is a VizExperts AI Developer Intern assignment project. Its objective is to compare photographs of physical assemblies with CAD references and determine which expected components are present or absent. The assignment uses CAD images, stencil masks and component mappings as inspection references.
 
-Step 1 inventoried the supplied data and assessed feasibility. Step 2 provides a manifest, native-resolution image loading, dataset validation and tests. Image registration, feature matching and the detection pipeline are not implemented yet.
+Step 1 inventoried the supplied data and assessed feasibility. Step 2 provides a dataset manifest, image loading and validation. Step 3 extracts native-resolution CAD component references and visualization previews. Image registration, feature matching and the detection pipeline are not implemented yet.
 
 ## Repository structure
 
@@ -11,9 +11,10 @@ Step 1 inventoried the supplied data and assessed feasibility. Step 2 provides a
 | `cadinspect/` | Typed records, manifest parsing, image I/O and dataset validation |
 | `configs/dataset_manifest.json` | Explicit asset paths, variant associations and mask reference override |
 | `data/raw/` | Local supplied dataset, ignored by Git |
-| `docs/dataset_analysis.md` | Step 1 findings and feasibility assessment |
+| `docs/` | Dataset analysis and component extraction documentation |
 | `reports/` | Generated reports, including the preserved Step 1 inventory. Ignored by Git. |
-| `scripts/` | Step 1 inventory and Step 2 validation commands |
+| `scripts/` | Dataset inventory, validation and component extraction commands |
+| `outputs/components/` | Generated CAD references and previews, ignored by Git |
 | `tests/` | Synthetic tests and an integration test that runs when the raw dataset is available |
 
 ## Environment setup
@@ -44,6 +45,14 @@ The `TestCase2` mapping is keyed by `0000_00.bmp`, while the supplied mask is `M
 All CLI options are optional. By default the validator uses the checked-in manifest and its configured root. It prints separate errors and warnings and exits with status 1 for validation errors. The optional JSON report contains per-asset metadata, component definitions and mask pixel counts. The original Step 1 inventory can be regenerated using `scripts/analyze_dataset.py` from the same environment.
 
 Python callers can use `Dataset.from_manifest(Path("configs/dataset_manifest.json"))`, traverse `dataset.manifest.assemblies` or `dataset.manifest.variants`, and request individual images with `load_sample_image` or `load_variant_image`. Images are uint8 arrays in height × width × channel order. Mask IDs are in the red channel, with 0 reserved for background.
+
+## Extract CAD component references
+
+```powershell
+.\.venv\Scripts\python.exe scripts/extract_components.py --assembly all --output-dir outputs/components
+```
+
+Each assembly directory contains a full component index, native-resolution CAD and binary mask crops, and four visualization PNGs. Use `--assembly TestCase2` for a single assembly, `--padding-pixels` or `--padding-fraction` to adjust context, and `--help` for all options. Coordinate conventions, artifact details and verification commands are in [the component extraction guide](docs/component_extraction.md).
 
 ## Current limitations
 
