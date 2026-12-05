@@ -1,0 +1,83 @@
+{
+  "fit": [
+    {
+      "label": "Left outer front rim corner",
+      "cad": [
+        1254,
+        833
+      ],
+      "real": [
+        1250,
+        838
+      ]
+    },
+    {
+      "label": "Right outer front rim corner",
+      "cad": [
+        3073,
+        780
+      ],
+      "real": [
+        3071,
+        758
+      ]
+    },
+    {
+      "label": "Lower-left turn of gray front panel above base",
+      "cad": [
+        1473,
+        2116
+      ],
+      "real": [
+        1460,
+        2123
+      ]
+    },
+    {
+      "label": "Lower-right turn of gray front panel above base",
+      "cad": [
+        2816,
+        2053
+      ],
+      "real": [
+        2810,
+        2055
+      ]
+    }
+  ],
+  "held_out": [
+    {
+      "label": "Tip of left rear-wall slot",
+      "cad": [
+        1755,
+        535
+      ],
+      "real": [
+        1748,
+        547
+      ]
+    },
+    {
+      "label": "Tip of center rear-wall slot",
+      "cad": [
+        2028,
+        398
+      ],
+      "real": [
+        2025,
+        404
+      ]
+    },
+    {
+      "label": "Tip of right rear-wall slot",
+      "cad": [
+        2308,
+        519
+      ],
+      "real": [
+        2300,
+        524
+      ]
+    }
+  ]
+}

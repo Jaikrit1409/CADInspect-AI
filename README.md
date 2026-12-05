@@ -2,19 +2,19 @@
 
 CADInspect AI is a VizExperts AI Developer Intern assignment project. Its objective is to compare photographs of physical assemblies with CAD references and determine which expected components are present or absent. The assignment uses CAD images, stencil masks and component mappings as inspection references.
 
-Step 1 inventoried the supplied data and assessed feasibility. Step 2 provides a dataset manifest, image loading and validation. Step 3 extracts native-resolution CAD component references and visualization previews. Image registration, feature matching and the detection pipeline are not implemented yet.
+Step 1 inventoried the supplied data and assessed feasibility. Step 2 provides a dataset manifest, image loading and validation. Step 3 extracts native-resolution CAD component references. Step 4 compares CAD-to-photo registrations and projects expected CAD masks when quality gates pass. Physical presence and absence detection is still pending.
 
 ## Repository structure
 
 | Path | Purpose |
 | --- | --- |
 | `cadinspect/` | Typed records, manifest parsing, image I/O and dataset validation |
-| `configs/dataset_manifest.json` | Explicit asset paths, variant associations and mask reference override |
+| `configs/` | Explicit asset paths, variant associations, mask reference override and manual landmarks |
 | `data/raw/` | Local supplied dataset, ignored by Git |
 | `docs/` | Dataset analysis and component extraction documentation |
 | `reports/` | Generated reports, including the preserved Step 1 inventory. Ignored by Git. |
-| `scripts/` | Dataset inventory, validation and component extraction commands |
-| `outputs/components/` | Generated CAD references and previews, ignored by Git |
+| `scripts/` | Dataset inventory, validation, component extraction and image registration commands |
+| `outputs/` | Generated CAD references, registration diagnostics and projected masks, ignored by Git |
 | `tests/` | Synthetic tests and an integration test that runs when the raw dataset is available |
 
 ## Environment setup
@@ -53,6 +53,14 @@ Python callers can use `Dataset.from_manifest(Path("configs/dataset_manifest.jso
 ```
 
 Each assembly directory contains a full component index, native-resolution CAD and binary mask crops, and four visualization PNGs. Use `--assembly TestCase2` for a single assembly, `--padding-pixels` or `--padding-fraction` to adjust context, and `--help` for all options. Coordinate conventions, artifact details and verification commands are in [the component extraction guide](docs/component_extraction.md).
+
+## Register CAD to a photograph
+
+```powershell
+.\.venv\Scripts\python.exe scripts/register_images.py --assembly AI_sample_CAD --landmarks configs/landmarks/AI_sample_CAD.json --write-masks
+```
+
+The default compares identity, SIFT and ORB and includes manual registration when landmarks are supplied. An accepted transform yields projected expected regions. See [the image registration guide](docs/image_registration.md) for the landmark workflow, provisional gates and measured results.
 
 ## Current limitations
 

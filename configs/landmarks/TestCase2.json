@@ -1,0 +1,83 @@
+{
+  "fit": [
+    {
+      "label": "Outer front panel upper-left edge turn",
+      "cad": [
+        568,
+        284
+      ],
+      "real": [
+        568,
+        300
+      ]
+    },
+    {
+      "label": "Outer front panel upper-right edge turn",
+      "cad": [
+        2349,
+        324
+      ],
+      "real": [
+        2347,
+        330
+      ]
+    },
+    {
+      "label": "Outer front panel lower-left edge turn",
+      "cad": [
+        624,
+        1611
+      ],
+      "real": [
+        632,
+        1598
+      ]
+    },
+    {
+      "label": "Outer front panel lower-right edge turn",
+      "cad": [
+        2277,
+        1581
+      ],
+      "real": [
+        2264,
+        1575
+      ]
+    }
+  ],
+  "held_out": [
+    {
+      "label": "Upper-left curve on the center plate",
+      "cad": [
+        1054,
+        628
+      ],
+      "real": [
+        1048,
+        641
+      ]
+    },
+    {
+      "label": "Lower-left fastener head center",
+      "cad": [
+        1136,
+        1226
+      ],
+      "real": [
+        1138,
+        1233
+      ]
+    },
+    {
+      "label": "Lower-right fastener head center",
+      "cad": [
+        1814,
+        1219
+      ],
+      "real": [
+        1818,
+        1235
+      ]
+    }
+  ]
+}

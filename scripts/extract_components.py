@@ -2,11 +2,9 @@
 
 import argparse
 from dataclasses import asdict
-import json
 from pathlib import Path, PureWindowsPath
 import re
 import sys
-from tempfile import NamedTemporaryFile
 from time import perf_counter
 
 from PIL import Image
@@ -16,26 +14,11 @@ if __package__ in (None, ""):
 
 from cadinspect.components import ComponentReference, CropPadding, extract_components
 from cadinspect.dataset import Dataset
+from cadinspect.image_io import write_artifact
 from cadinspect.schemas import AssemblySample
 from cadinspect.visualization import (
     cad_preview, component_color, contact_sheet, contact_tile, draw_box, draw_contours, mask_preview,
 )
-
-
-def write_artifact(path: Path, contents: Image.Image | dict) -> int:
-    """Replace a single artifact only after it has been written successfully."""
-    with NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
-        staged = Path(temporary.name)
-    try:
-        if isinstance(contents, Image.Image):
-            contents.save(staged, format="PNG")
-        else:
-            staged.write_text(json.dumps(contents, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        size = staged.stat().st_size
-        staged.replace(path)
-        return size
-    finally:
-        staged.unlink(missing_ok=True)
 
 
 def component_metadata(reference: ComponentReference) -> dict:

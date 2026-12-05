@@ -1,6 +1,8 @@
 """Decode native RGB/RGBA pixels with Pillow's channel ordering."""
 
+import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 from numpy.typing import NDArray
@@ -39,3 +41,19 @@ def load_mask(path: Path) -> tuple[NDArray[np.uint8], ImageMetadata]:
     if np.any(pixels[:, :, 1:]):
         raise ValueError(f"{path}: mask pixels must use (StencilValue, 0, 0)")
     return pixels, metadata
+
+
+def write_artifact(path: Path, contents: Image.Image | dict) -> int:
+    """Replace a single artifact only after it has been written successfully."""
+    with NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
+        staged = Path(temporary.name)
+    try:
+        if isinstance(contents, Image.Image):
+            contents.save(staged, format="PNG")
+        else:
+            staged.write_text(json.dumps(contents, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        size = staged.stat().st_size
+        staged.replace(path)
+        return size
+    finally:
+        staged.unlink(missing_ok=True)
