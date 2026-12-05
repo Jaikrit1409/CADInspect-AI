@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+# Connected-region statistics in the preserved Step 1 inventory script.
+scipy==1.18.1

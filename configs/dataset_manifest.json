@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "dataset_root": "../data/raw",
+  "assemblies": [
+    {
+      "id": "AI_sample_CAD",
+      "real": "AI_sample_CAD/BG_00.png",
+      "cad": "AI_sample_CAD/FG_00.png",
+      "mask": "AI_sample_CAD/Mask_00_00.bmp",
+      "mapping": "AI_sample_CAD/0000.json"
+    },
+    {
+      "id": "TestCase2",
+      "real": "AI_sample_CAD/TestCase2/BG_00.png",
+      "cad": "AI_sample_CAD/TestCase2/FG_00.png",
+      "mask": "AI_sample_CAD/TestCase2/Mask_00_00.bmp",
+      "mapping": "AI_sample_CAD/TestCase2/0000.json",
+      "mask_reference_override": "0000_00.bmp",
+      "override_reason": "Step 1 identified Mask_00_00.bmp as the sole local mask. Its dimensions match the CAD and every nonzero stencil has a JSON definition."
+    }
+  ],
+  "photo_variants": [
+    {
+      "id": "TestImage",
+      "photo": "AI_sample_CAD/BG_00_TestImage.png",
+      "assembly_id": "AI_sample_CAD",
+      "association_evidence": "Step 1 found 104,147 localized RGB changes against the base photo at identical dimensions. Physical part state is unlabeled."
+    },
+    {
+      "id": "TestImage2",
+      "photo": "AI_sample_CAD/BG_00_TestImage2.png",
+      "assembly_id": "AI_sample_CAD",
+      "association_evidence": "Step 1 found 154,128 localized RGB changes against the base photo at identical dimensions. Physical part state is unlabeled."
+    },
+    {
+      "id": "TestImage3",
+      "photo": "AI_sample_CAD/BG_00_TestImage3.png",
+      "assembly_id": "AI_sample_CAD",
+      "association_evidence": "Step 1 found 37,825 localized RGB changes against the base photo at identical dimensions. Physical part state is unlabeled."
+    }
+  ]
+}

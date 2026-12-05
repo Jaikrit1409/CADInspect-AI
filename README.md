@@ -1,0 +1,50 @@
+# CADInspect AI
+
+CADInspect AI is a VizExperts AI Developer Intern assignment project. Its objective is to compare photographs of physical assemblies with CAD references and determine which expected components are present or absent. The assignment uses CAD images, stencil masks and component mappings as inspection references.
+
+Step 1 inventoried the supplied data and assessed feasibility. Step 2 provides a manifest, native-resolution image loading, dataset validation and tests. Image registration, feature matching and the detection pipeline are not implemented yet.
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| `cadinspect/` | Typed records, manifest parsing, image I/O and dataset validation |
+| `configs/dataset_manifest.json` | Explicit asset paths, variant associations and mask reference override |
+| `data/raw/` | Local supplied dataset, ignored by Git |
+| `docs/dataset_analysis.md` | Step 1 findings and feasibility assessment |
+| `reports/` | Generated reports, including the preserved Step 1 inventory. Ignored by Git. |
+| `scripts/` | Step 1 inventory and Step 2 validation commands |
+| `tests/` | Synthetic tests and an integration test that runs when the raw dataset is available |
+
+## Environment setup
+
+The dependency versions were verified with 64-bit Python 3.13. Run the commands from the project root. On Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+On macOS or Linux, use `.venv/bin/python` as the virtual environment interpreter. Install `requirements.txt` for runtime only. Headless OpenCV is included for the assignment's computer vision environment. Pillow is used for image I/O to retain RGB and RGBA channel order. SciPy is a development dependency for the preserved Step 1 script's connected-region statistics.
+
+## Dataset placement
+
+Place the supplied `AI_sample_CAD/` directory in `data/raw/`, preserving its `TestCase2/` subdirectory and original filenames. If the files are stored elsewhere, pass `--dataset-root` pointing to the directory that contains `AI_sample_CAD/`. The manifest's default root is relative to the manifest file. Individual asset paths are relative to that root.
+
+The `TestCase2` mapping is keyed by `0000_00.bmp`, while the supplied mask is `Mask_00_00.bmp`. The manifest explicitly authorizes that one key for the configured BMP and records why. All three photo-only variants are linked to the first group based on their shared framing and localized pixel differences. The association identifies a reference assembly and does not label part presence.
+
+## Validate and test
+
+```powershell
+.\.venv\Scripts\python.exe scripts/validate_dataset.py --manifest configs/dataset_manifest.json --dataset-root data/raw --output reports/dataset_validation.json
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+All CLI options are optional. By default the validator uses the checked-in manifest and its configured root. It prints separate errors and warnings and exits with status 1 for validation errors. The optional JSON report contains per-asset metadata, component definitions and mask pixel counts. The original Step 1 inventory can be regenerated using `scripts/analyze_dataset.py` from the same environment.
+
+Python callers can use `Dataset.from_manifest(Path("configs/dataset_manifest.json"))`, traverse `dataset.manifest.assemblies` or `dataset.manifest.variants`, and request individual images with `load_sample_image` or `load_variant_image`. Images are uint8 arrays in height × width × channel order. Mask IDs are in the red channel, with 0 reserved for background.
+
+## Current limitations
+
+Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence/absence ground truth, so the validation CLI checks input integrity and yields no detection accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.

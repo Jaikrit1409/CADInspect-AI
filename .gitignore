@@ -1,0 +1,25 @@
+# Local dataset and generated artifacts
+/data/raw/
+/reports/
+/outputs/
+/models/
+/weights/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# Python and local environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+.env
+.env.*
+!.env.example
