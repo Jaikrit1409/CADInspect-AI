@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "structural": {
+    "min_target_area_px": 100,
+    "min_anchor_minor_px": 10,
+    "min_dominant_fraction": 0.4,
+    "min_valid_fraction": 0.85,
+    "max_search_px": 32,
+    "boundary_tolerance_px": 2.5,
+    "min_boundary_coverage": 0.62,
+    "candidate_gap": 0.075,
+    "min_axis_ratio": 0.45,
+    "hole_darkness": 22,
+    "max_reported_candidates": 6
+  },
+  "dino_cap": 448,
+  "dino_min_target_patches": 3
+}
