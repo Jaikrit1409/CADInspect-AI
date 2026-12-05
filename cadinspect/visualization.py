@@ -224,3 +224,75 @@ def quality_panel(lines: Iterable[str]) -> Image.Image:
     for index, line in enumerate(rows):
         draw.text((14, 10 + index * 25), line, fill="#f1f3f8", font=font)
     return canvas
+
+
+# Inspection overlays use status colors only for provisional decisions.
+INSPECTION_COLORS = {
+    "PRESENT": "#36cd7b",
+    "ABSENT": "#ef6262",
+    "UNCERTAIN": "#f3bb55",
+    "NOT_ASSESSABLE": "#abb4c1",
+}
+
+
+def draw_inspection_box(canvas, bbox, source_size, accent, label=None):
+    if bbox is None:
+        return
+    x0, y0, x1, y1 = bbox
+    a = _project(x0, y0, source_size, canvas.size)
+    b = _project(x1-1, y1-1, source_size, canvas.size)
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle([a, b], outline=accent, width=2)
+    if label:
+        draw.text((a[0]+2, a[1]+2), label, font=ImageFont.load_default(size=12), fill=accent,
+                  stroke_width=2, stroke_fill="black")
+
+
+def evidence_tile(label, status, cad, real, mask=None):
+    tile = Image.new("RGB", (300, 146), BACKGROUND)
+    draw = ImageDraw.Draw(tile)
+    accent = INSPECTION_COLORS[status]
+    draw.text((8, 5), label[:42], fill="#ffffff", font=ImageFont.load_default(size=12))
+    draw.text((8, 121), status, fill=accent, font=ImageFont.load_default(size=12))
+    for idx, values in enumerate((cad, real)):
+        if values is None:
+            continue
+        image = cad_preview(values, 112)
+        tile.paste(image, (idx*148 + (148 - image.width)//2, 22 + (94 - image.height)//2))
+    if mask is not None and not mask.any():
+        draw.text((155, 121), "No valid support", fill="#c6cddb")
+    return tile
+
+
+def edge_tile(label, cad, photo, valid):
+    def view(image, support=None):
+        gray = cv2.cvtColor(image, cv2.COLOR_RGBA2GRAY if image.shape[2] == 4 else cv2.COLOR_RGB2GRAY)
+        if support is not None:
+            gray = np.where(support, gray, 0).astype(np.uint8)
+        if min(gray.shape) < 3:
+            return np.repeat(gray[:, :, None], 3, axis=2)
+        edges = cv2.Canny(gray, 35, 95) != 0
+        if support is not None:
+            edges &= cv2.erode(support.astype(np.uint8), np.ones((5,5), dtype=np.uint8)) != 0
+        result = np.repeat((gray//5)[:, :, None], 3, axis=2)
+        result[edges] = (116, 222, 247)
+        return result
+
+    tile = evidence_tile(label, "UNCERTAIN", view(cad), view(photo, valid))
+    ImageDraw.Draw(tile).rectangle((0, 117, tile.width-1, tile.height-1), fill=BACKGROUND)
+    ImageDraw.Draw(tile).text((8, 121), "CAD edges  /  photo edges", fill="white")
+    return tile
+
+
+def change_heatmap(real, change, max_side=1300):
+    canvas = cad_preview(real, max_side)
+    if change.changes is None:
+        return title_panel(canvas, "Photo change unavailable | " + change.alignment.reason)
+    photo = np.asarray(canvas).copy()
+    changed = cv2.resize(change.changes.astype(np.uint8), canvas.size, interpolation=cv2.INTER_NEAREST) != 0
+    valid = cv2.resize(change.valid.astype(np.uint8), canvas.size, interpolation=cv2.INTER_NEAREST) != 0
+    heat = cv2.resize(change.intensity_difference, canvas.size, interpolation=cv2.INTER_AREA)
+    colors = cv2.applyColorMap(heat, cv2.COLORMAP_INFERNO)[:, :, ::-1]
+    photo[changed] = (.35*photo[changed]+.65*colors[changed]).astype(np.uint8)
+    photo[~valid] = (104, 127, 181)
+    return title_panel(Image.fromarray(photo), "Localized appearance difference | blue: invalid alpha")

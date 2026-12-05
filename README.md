@@ -2,19 +2,19 @@
 
 CADInspect AI is a VizExperts AI Developer Intern assignment project. Its objective is to compare photographs of physical assemblies with CAD references and determine which expected components are present or absent. The assignment uses CAD images, stencil masks and component mappings as inspection references.
 
-Step 1 inventoried the supplied data and assessed feasibility. Step 2 provides a dataset manifest, image loading and validation. Step 3 extracts native-resolution CAD component references. Step 4 compares CAD-to-photo registrations and projects expected CAD masks when quality gates pass. Physical presence and absence detection is still pending.
+Step 1 inventoried the supplied data and assessed feasibility. Step 2 provides a dataset manifest, image loading and validation. Step 3 extracts native-resolution CAD component references. Step 4 compares CAD-to-photo registrations and projects expected CAD masks when quality gates pass. Step 5 adds provisional classical vision evidence, local search and same-view appearance change maps. The supplied photos currently yield uncertain or not-assessable component results.
 
 ## Repository structure
 
 | Path | Purpose |
 | --- | --- |
 | `cadinspect/` | Typed records, manifest parsing, image I/O and dataset validation |
-| `configs/` | Explicit asset paths, variant associations, mask reference override and manual landmarks |
+| `configs/` | Asset paths, variant associations, manual landmarks and classical CV settings |
 | `data/raw/` | Local supplied dataset, ignored by Git |
 | `docs/` | Dataset analysis and component extraction documentation |
 | `reports/` | Generated reports, including the preserved Step 1 inventory. Ignored by Git. |
-| `scripts/` | Dataset inventory, validation, component extraction and image registration commands |
-| `outputs/` | Generated CAD references, registration diagnostics and projected masks, ignored by Git |
+| `scripts/` | Dataset inventory, validation, component extraction, registration and inspection commands |
+| `outputs/` | Generated CAD references, registration diagnostics and provisional inspection evidence, ignored by Git |
 | `tests/` | Synthetic tests and an integration test that runs when the raw dataset is available |
 
 ## Environment setup
@@ -62,6 +62,14 @@ Each assembly directory contains a full component index, native-resolution CAD a
 
 The default compares identity, SIFT and ORB and includes manual registration when landmarks are supplied. An accepted transform yields projected expected regions. See [the image registration guide](docs/image_registration.md) for the landmark workflow, provisional gates and measured results.
 
+## Run the classical CV baseline
+
+```powershell
+.\.venv\Scripts\python.exe scripts/inspect_components.py --all --compare-variants
+```
+
+The command writes per-photo evidence, provisional decisions, overlays and native crop pairs under `outputs/inspection_cv/`. Use `--photo TestImage2` or `--assembly TestCase2` to select a subset. The [classical CV guide](docs/classical_cv_baseline.md) documents the model comparison, settings and results.
+
 ## Current limitations
 
-Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence/absence ground truth, so the validation CLI checks input integrity and yields no detection accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.
+Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence or absence ground truth. Approximate alignment and appearance change evidence do not establish part-level accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.

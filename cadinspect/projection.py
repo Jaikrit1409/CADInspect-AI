@@ -87,11 +87,11 @@ def _count_clipped(source: BinaryMask, inverse: Matrix, origin: Point,
 
 def project_component(
     reference: ComponentReference, registration: RegistrationResult,
-    valid_real: BinaryMask | None = None,
+    valid_real: BinaryMask | None = None, *, allow_identity: bool = False,
 ) -> ProjectedComponent:
-    """Return expected support in a tight photo crop, without mutating CAD support."""
+    """Project a validated fit. Identity requires explicit independent approval by the caller."""
     if (registration.state is not RegistrationState.ACCEPTED or registration.matrix is None
-            or registration.model is Model.IDENTITY):
+            or (registration.model is Model.IDENTITY and not allow_identity)):
         raise ValueError("Mask projection requires an accepted, non-diagnostic registration")
     if reference.image_size_wh != registration.cad_size:
         raise ValueError("Reference image dimensions disagree with the registration")
