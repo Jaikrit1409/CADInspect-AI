@@ -70,6 +70,15 @@ The default compares identity, SIFT and ORB and includes manual registration whe
 
 The command writes per-photo evidence, provisional decisions, overlays and native crop pairs under `outputs/inspection_cv/`. Use `--photo TestImage2` or `--assembly TestCase2` to select a subset. The [classical CV guide](docs/classical_cv_baseline.md) documents the model comparison, settings and results.
 
+## Optional local AI pilot
+
+```powershell
+.\.venv\Scripts\python.exe scripts/inspect_components_ai.py --check
+.\.venv\Scripts\python.exe scripts/inspect_components_ai.py --pilot
+```
+
+The bounded pilot uses the installed local Qwen3-VL vision model and existing CV crop pairs. It exports separate AI observations, failures and a blank human annotation template. See the [local Ollama guide](docs/ollama_integration.md) for configuration, results and limitations. The CV workflow works without Ollama.
+
 ## Current limitations
 
 Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence or absence ground truth. Approximate alignment and appearance change evidence do not establish part-level accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.

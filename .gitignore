@@ -4,6 +4,7 @@
 /outputs/
 /models/
 /weights/
+*.gguf
 *.onnx
 *.pt
 *.pth

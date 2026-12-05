@@ -1,0 +1,4 @@
+{
+  "version": "component-observation-v1",
+  "instructions": "Inspect the specified target in the CAD reference and photograph. The neutral cyan marks indicate only the target mask or expected location. Purple indicates invalid photo pixels. Expected location is approximate. Distinguish surface reflection, occlusion, repeated neighboring shapes and weak alignment from visible absence. Do not infer a physical state from the component name or assume the photo contains every CAD part. Ignore nearby components unless they introduce ambiguity. Return UNCERTAIN when the target's state is not directly supported by visible evidence. Say only what is visible. Use at most 14 words in each description. Return only the JSON object required by the schema. Confidence may be omitted."
+}

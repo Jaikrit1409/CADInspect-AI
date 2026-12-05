@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "selection": [
+    {
+      "photo": "AI_sample_CAD",
+      "stencil": 2,
+      "reason": "large structural enclosure",
+      "layout": "separate",
+      "crossover": true,
+      "repeat": false,
+      "detail": false
+    },
+    {
+      "photo": "AI_sample_CAD",
+      "stencil": 1,
+      "reason": "highly fragmented cover, no CV candidate",
+      "layout": "side_by_side",
+      "crossover": false,
+      "repeat": false,
+      "detail": false
+    },
+    {
+      "photo": "AI_sample_CAD",
+      "stencil": 10,
+      "reason": "repeated washer with usable local CV candidate",
+      "layout": "separate",
+      "crossover": false,
+      "repeat": false,
+      "detail": false,
+      "without_overlay": true
+    },
+    {
+      "photo": "AI_sample_CAD",
+      "stencil": 27,
+      "reason": "medium hardware, relatively strong local CV score",
+      "layout": "side_by_side",
+      "crossover": false,
+      "repeat": false,
+      "detail": false
+    },
+    {
+      "photo": "AI_sample_CAD",
+      "stencil": 28,
+      "reason": "18-pixel fragmented reference, high score on tiny support",
+      "layout": "separate",
+      "crossover": true,
+      "repeat": false,
+      "detail": true
+    },
+    {
+      "photo": "TestCase2",
+      "stencil": 2,
+      "reason": "large center plate, relatively weak local CV score",
+      "layout": "side_by_side",
+      "crossover": false,
+      "repeat": false,
+      "detail": false
+    },
+    {
+      "photo": "TestCase2",
+      "stencil": 29,
+      "reason": "medium bolt, relatively strong local CV score",
+      "layout": "separate",
+      "crossover": false,
+      "repeat": false,
+      "detail": false,
+      "without_overlay": true
+    },
+    {
+      "photo": "TestCase2",
+      "stencil": 31,
+      "reason": "medium bolt, weak local CV score",
+      "layout": "side_by_side",
+      "crossover": false,
+      "repeat": true,
+      "detail": false
+    },
+    {
+      "photo": "TestCase2",
+      "stencil": 11,
+      "reason": "24-pixel hardware, matching ambiguity risk",
+      "layout": "separate",
+      "crossover": false,
+      "repeat": false,
+      "detail": true
+    },
+    {
+      "photo": "AI_sample_CAD__TestImage",
+      "stencil": 24,
+      "reason": "changed upper-right region, weak CV candidate",
+      "layout": "side_by_side",
+      "crossover": true,
+      "repeat": true,
+      "detail": false
+    },
+    {
+      "photo": "AI_sample_CAD__TestImage2",
+      "stencil": 24,
+      "reason": "changed upper-right region",
+      "layout": "separate",
+      "crossover": false,
+      "repeat": false,
+      "detail": false
+    },
+    {
+      "photo": "AI_sample_CAD__TestImage2",
+      "stencil": 2,
+      "reason": "structural stencil with 304 invalid-alpha pixels",
+      "layout": "side_by_side",
+      "crossover": true,
+      "repeat": false,
+      "detail": false
+    },
+    {
+      "photo": "AI_sample_CAD__TestImage3",
+      "stencil": 25,
+      "reason": "changed upper-left hardware region",
+      "layout": "separate",
+      "crossover": false,
+      "repeat": false,
+      "detail": false
+    },
+    {
+      "photo": "AI_sample_CAD__TestImage3",
+      "stencil": 7,
+      "reason": "fragmented washer near appearance change",
+      "layout": "side_by_side",
+      "crossover": false,
+      "repeat": false,
+      "detail": false
+    }
+  ]
+}
