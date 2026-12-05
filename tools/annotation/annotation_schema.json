@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native mounting-site annotations",
+  "type": "object",
+  "required": [
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "component_id",
+          "image_size_wh",
+          "status",
+          "observed_mounting_site_center_xy",
+          "observed_component_bbox_xyxy_exclusive",
+          "localization_verified",
+          "visible_evidence",
+          "identity_uncertainty",
+          "occlusion",
+          "reviewer",
+          "verification_source",
+          "annotation_notes"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string"
+          },
+          "image_size_wh": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "status": {
+            "enum": [
+              null,
+              "PRESENT",
+              "ABSENT",
+              "UNCERTAIN",
+              "NOT_ASSESSABLE"
+            ]
+          },
+          "observed_mounting_site_center_xy": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "observed_component_bbox_xyxy_exclusive": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "localization_verified": {
+            "type": "boolean"
+          },
+          "visible_evidence": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "identity_uncertainty": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "occlusion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reviewer": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "verification_source": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "annotation_notes": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "description": "The application also checks case membership, duplicate IDs, native dimensions and bounds, positive box area, status and reviewer provenance."
+}

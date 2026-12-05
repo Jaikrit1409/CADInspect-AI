@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mounting-site annotation</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header><h1>Mounting-site annotation</h1>
+<label>Review case <select id="case"></select></label>
+<p id="description"></p></header>
+<main>
+<section>
+<div class="toolbar">
+<button id="fit">Fit photo</button><button id="native">100%</button>
+<button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button>
+<label>Tool <select id="tool"><option value="pan">Pan</option><option value="center">Mark center</option><option value="box">Draw box</option></select></label>
+<label><input id="projection" type="checkbox"> Show projected CAD box</label>
+</div>
+<canvas id="photo" aria-label="Original photograph annotation area"></canvas>
+<p id="position"></p>
+<p>Scroll or use the zoom controls. Drag in Pan mode. Use the unmarked photograph to establish the observed location.</p>
+<div class="references"><figure><figcaption>CAD crop</figcaption><img id="cad" alt="Native CAD crop"></figure>
+<figure><figcaption>Exact CAD stencil</figcaption><img id="stencil" alt="Binary CAD stencil"></figure></div>
+</section>
+<section class="annotation">
+<label>Status <select id="status"><option value="">Unreviewed</option><option>PRESENT</option><option>ABSENT</option><option>UNCERTAIN</option><option>NOT_ASSESSABLE</option></select></label>
+<label>Visible evidence <textarea id="visible_evidence"></textarea></label>
+<label>Identity uncertainty <textarea id="identity_uncertainty"></textarea></label>
+<label>Occlusion <input id="occlusion"></label>
+<label>Reviewer <input id="reviewer"></label>
+<label>Verification source <input id="verification_source"></label>
+<label>Reviewer notes <textarea id="annotation_notes"></textarea></label>
+<label><input id="localization_verified" type="checkbox"> Coordinates verified from the original photograph</label>
+<p id="coordinates"></p>
+<div class="toolbar"><button id="undo">Undo</button><button id="reset">Reset to imported or initial values</button></div>
+<p id="message" role="status"></p>
+<button id="export">Export JSON</button>
+<label>Import JSON <input id="import" type="file" accept=".json,application/json"></label>
+</section></main>
+</body>
+</html>

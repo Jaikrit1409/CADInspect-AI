@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font: 15px system-ui, sans-serif; color: #eaf2ff; background: #192230; }
+h1 { margin: 0 0 .7rem; font-size: 1.5rem; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 310px); gap: 1rem; }
+.toolbar, .references { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+button, input, select, textarea { font: inherit; }
+canvas { width: 100%; height: clamp(300px, 62vh, 850px); display: block; margin-top: .5rem; touch-action: none; background: #080e16; cursor: crosshair; }
+.annotation { background: #222e40; padding: .8rem; }
+.annotation label { display: block; margin-bottom: .6rem; }
+.annotation textarea, .annotation input:not([type=checkbox]), .annotation select { display: block; width: 100%; }
+.annotation textarea { min-height: 2.6rem; }
+figure { flex: 1 1 160px; margin: 0; }
+figure img { max-width: 100%; max-height: 260px; image-rendering: pixelated; }
+#message { color: #ffcf82; overflow-wrap: anywhere; }
+#coordinates, #position { font-variant-numeric: tabular-nums; }
+@media (max-width: 780px) { main { grid-template-columns: 1fr; } }
