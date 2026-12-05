@@ -1,0 +1,9 @@
+{
+  "max_scale_ratio": 1.55,
+  "max_aspect_ratio": 1.5,
+  "max_fill_difference": 0.3,
+  "min_similarity": 0.82,
+  "ambiguity_gap": 0.035,
+  "rotation_bins": 3,
+  "min_alpha": 0.85
+}
