@@ -1,0 +1,10 @@
+{
+  "min_diameter_px": 24,
+  "min_valid_fraction": 0.85,
+  "texture_floor": 5,
+  "texture_ratio": 1.5,
+  "rim_coverage": 0.4,
+  "radial_step_floor": 8,
+  "radial_agreement": 0.65,
+  "polygon_support": 0.7
+}
