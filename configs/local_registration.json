@@ -1,0 +1,18 @@
+{
+  "radius_px": 32,
+  "coarse_step_px": 4,
+  "scales": [
+    0.94,
+    0.97,
+    1,
+    1.03,
+    1.06
+  ],
+  "crop_half_limit_px": 360,
+  "min_context_points": 60,
+  "min_valid_fraction": 0.85,
+  "min_context_score": 0.32,
+  "ambiguity_gap": 0.035,
+  "distinct_px": 7,
+  "edge_tolerance_px": 3
+}
