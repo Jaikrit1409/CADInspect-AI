@@ -113,6 +113,8 @@ The command consolidates the frozen development evaluation and measures the CPU 
 
 Open [the local dashboard](http://127.0.0.1:8501) to browse saved cases, images, component evidence, and evaluation results. See the [dashboard guide](docs/dashboard.md) for artifact dependencies, native-image access, and troubleshooting.
 
+Use **Run inspection** to execute the configured five-case batch in an isolated workspace or validate custom inputs. The [application integration guide](docs/application_integration.md) lists the required inputs, reused preparation, and generated outputs.
+
 ## Current limitations
 
 Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence or absence ground truth. Approximate alignment and appearance change evidence do not establish part-level accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.

@@ -49,7 +49,8 @@ def _image_pair(repository, report, *, annotated, namespace, native=False):
                 st.image(str(image), width="stretch")
                 st.caption(_dimensions(reference["dimensions_wh"]))
                 if native:
-                    _download(f"Download native {label.lower()}", image, "image/png", f"{namespace}_{role}")
+                    native_label = "CAD reference" if role == "cad" else "photograph"
+                    _download(f"Download native {native_label}", image, "image/png", f"{namespace}_{role}")
             except ArtifactError as error:
                 st.warning(str(error))
 
@@ -119,9 +120,9 @@ def visual_workspace(repository, report):
     selected = st.radio("Image layer", ("Annotated", "Original"), horizontal=True, key="visual_layer")
     annotated = selected == "Annotated"
     _image_pair(repository, report, annotated=annotated, namespace="visual", native=True)
-    with st.expander("CAD and photograph legends"):
-        for column, role in zip(st.columns(2), ("cad", "photo"), strict=True):
-            with column:
+    for column, role, label in zip(st.columns(2), ("cad", "photo"), ("CAD legend", "Photograph legend"), strict=True):
+        with column:
+            with st.expander(label):
                 try:
                     path = repository.image(report["visualization_artifacts"].get(f"{role}_legend.png"))
                     st.image(str(path), width="stretch")
@@ -180,10 +181,7 @@ def components(repository, report):
     st.write(row["decision_rationale"])
     _crops(repository, report, row, annotated=False)
     expected = row["expected_geometry"]
-    st.write({"CAD stencil area (px)": expected["cad_stencil"]["area_px"],
-              "CAD bounds (xyxy)": expected_box(row, "cad") or "Unavailable",
-              "Expected photograph bounds (xyxy)": expected_box(row, "photo") or "Unavailable",
-              "Observed candidate": row.get("observed_geometry") or "Unavailable"})
+    st.caption(f"CAD stencil area · {expected['cad_stencil']['area_px']} px")
     provenance = row.get("evidence_provenance") or {}
     match = provenance.get("classical_match") or {}
     best = match.get("best") or {}
@@ -192,13 +190,14 @@ def components(repository, report):
         ("orientation_similarity", "Orientation similarity"), ("score", "Classical match score"),
     )}
     _evidence("Local comparison measurements", measurements)
-    _evidence("Expected CAD and photograph geometry", expected)
-    _evidence("Occupancy diagnostic", row.get("occupancy_evidence"))
-    _evidence("Component identity evidence", row.get("component_identity_evidence"))
-    _evidence("Localization and ambiguity", row.get("localization"))
-    _evidence("Image validity", row.get("image_validity"))
-    _evidence("Evidence provenance", row.get("evidence_provenance"))
-    _evidence("Reference-assisted evidence", row.get("reference_assisted_evidence"))
+    with st.expander("Advanced evidence"):
+        st.json({label: row.get(key) if row.get(key) is not None else "Unavailable"
+                 for label, key in (
+                     ("Expected geometry", "expected_geometry"), ("Observed candidate", "observed_geometry"),
+                     ("Occupancy diagnostic", "occupancy_evidence"), ("Component identity evidence", "component_identity_evidence"),
+                     ("Localization and ambiguity", "localization"), ("Image validity", "image_validity"),
+                     ("Evidence provenance", "evidence_provenance"), ("Reference-assisted evidence", "reference_assisted_evidence"),
+                 )}, expanded=1)
 
 
 def evaluation(repository):
@@ -215,7 +214,8 @@ def evaluation(repository):
         pairs = {row["candidate_method"]: row for row in localization["paired_comparisons"]
                  if row["baseline_method"] == "identity"}
         st.dataframe([{
-            "Method": name.replace("_", " ").title(),
+            "Method": {"classical_cv": "Classical CV", "dinov2_448": "DINOv2 448"}.get(
+                name, name.replace("_", " ").title()),
             "Verified coverage": f"{stats['count']}/{stats['verified_denominator']}",
             "Mean (px)": display_measurement(stats["mean_px"]),
             "Median (px)": display_measurement(stats["median_px"]),
@@ -281,7 +281,7 @@ def evaluation(repository):
             st.code(summary, language="markdown", wrap_lines=True)
 
 
-def downloads(repository, entry, report):
+def downloads(repository, entry, report, *, evaluation_repository=None):
     st.header("Downloads")
     files = [
         ("Case JSON report", REPORTS / entry["report_path"], "application/json"),
@@ -296,6 +296,7 @@ def downloads(repository, entry, report):
         try:
             if relative is None:
                 raise ArtifactError(f"{label} has no saved artifact reference.")
-            _download(label, repository.existing(relative), mime, f"download_{index}")
+            source = evaluation_repository if index in (3, 4) and evaluation_repository else repository
+            _download(label, source.existing(relative), mime, f"download_{index}")
         except ArtifactError as error:
             st.warning(str(error))

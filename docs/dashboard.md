@@ -1,6 +1,6 @@
 # Local inspection dashboard
 
-The Streamlit dashboard opens the existing CADInspect AI results on your computer. It uses saved reports, images, and evaluation files. The inspection controls browse artifacts and component evidence.
+The Streamlit dashboard opens CADInspect AI results on your computer. It browses saved or generated artifacts and can run the supported five-case dataset inspection. See the [application integration guide](application_integration.md) for execution, reused inputs, and failure recovery.
 
 ## Launch
 
@@ -20,6 +20,7 @@ Open [the local dashboard](http://127.0.0.1:8501). The core virtual environment 
 3. Open **Components** to search by name, ID, or stencil and filter by status or family. Inspect one component's decision and available crop, occupancy, identity, ambiguity, validity, local comparison measurements, and provenance. Unavailable evidence is identified explicitly. Zero-area components stay listed as `NOT_ASSESSABLE` with their saved rationale.
 4. Open **Evaluation** for verified-site coverage, paired localization comparisons, recognition and occupancy diagnostics, experimental measurements, and CPU timings. The reviewed samples are development-only. Undefined metrics display as unavailable. Benchmark preparation reuse is listed with its recorded hashes.
 5. Open **Downloads** to save the selected case and dataset JSON, human-readable summaries, and annotated images. The download buttons serve the saved file bytes.
+6. Open **Run inspection** to validate and execute the supported dataset or validate custom files. After a successful run, select it under **Results source** to browse the generated artifacts.
 
 ## Architecture and inputs
 
