@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 600" width="1050" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Integration with CADInspect AI</title>
+  <desc id="desc">Reuse existing case identifiers, display conventions and isolated-run infrastructure. Dataset, masks and references. Photo evidence and PS1 outputs. PS2 execution adapter. PS2 measurement engine. PS2 artifact namespace. Dashboard measurement view.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#63788e"/></marker></defs>
+  <rect width="1050" height="600" rx="24" fill="#f3f7fb"/>
+  <rect x="20" y="20" width="1010" height="560" rx="18" fill="#fff" stroke="#dbe5ee"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#142848">
+    <text x="48" y="62" font-size="28" font-weight="700">Integration with CADInspect AI</text>
+    <text x="48" y="89" font-size="15" fill="#4a617a">Reuse existing case identifiers, display conventions and isolated-run infrastructure.</text>
+    <g stroke="#63788e" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M270 223V286"/>
+      <path d="M780 223V286"/>
+      <path d="M492 334H558"/>
+      <path d="M780 383V410H270V446"/>
+      <path d="M492 494H558"/>
+    </g>
+    <g transform="translate(48 126)">
+      <rect width="444" height="97" rx="12" fill="#e9f2ff" stroke="#3466a4"/>
+      <text x="14" y="21" fill="#3466a4" font-size="10" letter-spacing="1.1" font-weight="700">IMPLEMENTED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Dataset, masks and references</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Dataset validation and component extraction</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Global registration and guarded localization</text>
+    </g>
+    <g transform="translate(558 126)">
+      <rect width="444" height="97" rx="12" fill="#e9f2ff" stroke="#3466a4"/>
+      <text x="14" y="21" fill="#3466a4" font-size="10" letter-spacing="1.1" font-weight="700">IMPLEMENTED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Photo evidence and PS1 outputs</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Local structural cues, native overlays, reports</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Streamlit dashboard and isolated CPU runner</text>
+    </g>
+    <g transform="translate(48 286)">
+      <rect width="444" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">PS2 execution adapter</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Separate readiness and calibration gates</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Same case and component IDs</text>
+    </g>
+    <g transform="translate(558 286)">
+      <rect width="444" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">PS2 measurement engine</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Separate expected and observed evidence</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Location, dimensions and uncertainty</text>
+    </g>
+    <g transform="translate(48 446)">
+      <rect width="444" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">PS2 artifact namespace</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Versioned report and measurement overlays</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Record calibration and decision provenance</text>
+    </g>
+    <g transform="translate(558 446)">
+      <rect width="444" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Dashboard measurement view</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Show units, frame, uncertainty and outcome</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Link PS1 results through shared identifiers</text>
+    </g>
+    <text x="48" y="562" font-size="14" fill="#4a617a">Existing reports and frozen predictions are read-only inputs to integration.</text>
+  </g>
+</svg>

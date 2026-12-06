@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "inspection_id": "SYNTHETIC-PS2-001",
+  "synthetic_example": true,
+  "measurements": [
+    {
+      "component_id": "SYNTHETIC-1",
+      "component_name": "Illustrative gauge plate",
+      "feature_id": "width",
+      "measurement_type": "width",
+      "frame_id": "fixture_plane",
+      "unit": "mm",
+      "nominal_value": 20,
+      "observed_value": 20.1,
+      "signed_deviation": 0.1,
+      "absolute_deviation": 0.1,
+      "tolerance": {
+        "lower_bound": 19.7,
+        "upper_bound": 20.3,
+        "decision_rule": "interval_inclusion_v1",
+        "source": "Hypothetical drawing"
+      },
+      "measurement_uncertainty": {
+        "interval_lower": 20,
+        "interval_upper": 20.2,
+        "coverage_factor": 2,
+        "method": "Illustrative expanded uncertainty of 0.10 mm"
+      },
+      "verification_outcome": "WITHIN_TOLERANCE",
+      "calibration_provenance": {
+        "calibration_id": "SYNTHETIC-CAL",
+        "reference_id": "Synthetic fixture board"
+      },
+      "registration_provenance": {
+        "method": "plane_homography",
+        "source_frame": "fixture_plane",
+        "target_frame": "undistorted_photo"
+      },
+      "expected_geometry": {
+        "frame_id": "fixture_plane",
+        "kind": "width_endpoints",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "observed_geometry": {
+        "frame_id": "fixture_plane",
+        "kind": "width_endpoints",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            20.1,
+            0
+          ]
+        ],
+        "source": "Synthetic observation"
+      },
+      "measurement_validity": {
+        "state": "qualified",
+        "reasons": []
+      },
+      "limitations": [
+        "Synthetic example only. Values are not dataset results or manufacturing tolerances."
+      ]
+    },
+    {
+      "component_id": "SYNTHETIC-2",
+      "component_name": "Illustrative gauge plate",
+      "feature_id": "width",
+      "measurement_type": "width",
+      "frame_id": "fixture_plane",
+      "unit": "mm",
+      "nominal_value": 20,
+      "observed_value": 20.5,
+      "signed_deviation": 0.5,
+      "absolute_deviation": 0.5,
+      "tolerance": {
+        "lower_bound": 19.7,
+        "upper_bound": 20.3,
+        "decision_rule": "interval_inclusion_v1",
+        "source": "Hypothetical drawing"
+      },
+      "measurement_uncertainty": {
+        "interval_lower": 20.4,
+        "interval_upper": 20.6,
+        "coverage_factor": 2,
+        "method": "Illustrative expanded uncertainty of 0.10 mm"
+      },
+      "verification_outcome": "OUT_OF_TOLERANCE",
+      "calibration_provenance": {
+        "calibration_id": "SYNTHETIC-CAL",
+        "reference_id": "Synthetic fixture board"
+      },
+      "registration_provenance": {
+        "method": "plane_homography",
+        "source_frame": "fixture_plane",
+        "target_frame": "undistorted_photo"
+      },
+      "expected_geometry": {
+        "frame_id": "fixture_plane",
+        "kind": "width_endpoints",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "observed_geometry": {
+        "frame_id": "fixture_plane",
+        "kind": "width_endpoints",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            20.5,
+            0
+          ]
+        ],
+        "source": "Synthetic observation"
+      },
+      "measurement_validity": {
+        "state": "qualified",
+        "reasons": []
+      },
+      "limitations": [
+        "Synthetic example only. Values are not dataset results or manufacturing tolerances."
+      ]
+    },
+    {
+      "component_id": "SYNTHETIC-3",
+      "component_name": "Illustrative gauge plate",
+      "feature_id": "width",
+      "measurement_type": "width",
+      "frame_id": "fixture_plane",
+      "unit": "mm",
+      "nominal_value": 20,
+      "observed_value": 20.25,
+      "signed_deviation": 0.25,
+      "absolute_deviation": 0.25,
+      "tolerance": {
+        "lower_bound": 19.7,
+        "upper_bound": 20.3,
+        "decision_rule": "interval_inclusion_v1",
+        "source": "Hypothetical drawing"
+      },
+      "measurement_uncertainty": {
+        "interval_lower": 20.15,
+        "interval_upper": 20.35,
+        "coverage_factor": 2,
+        "method": "Illustrative expanded uncertainty of 0.10 mm"
+      },
+      "verification_outcome": "UNCERTAIN",
+      "calibration_provenance": {
+        "calibration_id": "SYNTHETIC-CAL",
+        "reference_id": "Synthetic fixture board"
+      },
+      "registration_provenance": {
+        "method": "plane_homography",
+        "source_frame": "fixture_plane",
+        "target_frame": "undistorted_photo"
+      },
+      "expected_geometry": {
+        "frame_id": "fixture_plane",
+        "kind": "width_endpoints",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "observed_geometry": {
+        "frame_id": "fixture_plane",
+        "kind": "width_endpoints",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            20.25,
+            0
+          ]
+        ],
+        "source": "Synthetic observation"
+      },
+      "measurement_validity": {
+        "state": "qualified",
+        "reasons": []
+      },
+      "limitations": [
+        "Synthetic example only. Values are not dataset results or manufacturing tolerances."
+      ]
+    },
+    {
+      "component_id": "SYNTHETIC-4",
+      "component_name": "Illustrative gauge plate",
+      "feature_id": "width",
+      "measurement_type": "width",
+      "frame_id": "fixture_plane",
+      "unit": "mm",
+      "nominal_value": 20,
+      "observed_value": null,
+      "signed_deviation": null,
+      "absolute_deviation": null,
+      "tolerance": {
+        "lower_bound": 19.7,
+        "upper_bound": 20.3,
+        "decision_rule": "interval_inclusion_v1",
+        "source": "Hypothetical drawing"
+      },
+      "measurement_uncertainty": null,
+      "verification_outcome": "NOT_ASSESSABLE",
+      "calibration_provenance": null,
+      "registration_provenance": null,
+      "expected_geometry": {
+        "frame_id": "fixture_plane",
+        "kind": "width_endpoints",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "observed_geometry": null,
+      "measurement_validity": {
+        "state": "unavailable",
+        "reasons": [
+          "Physical reference for this view is unavailable"
+        ]
+      },
+      "limitations": [
+        "Synthetic example only. Values are not dataset results or manufacturing tolerances."
+      ]
+    }
+  ]
+}

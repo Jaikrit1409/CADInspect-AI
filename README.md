@@ -115,6 +115,12 @@ Open [the local dashboard](http://127.0.0.1:8501) to browse saved cases, images,
 
 Use **Run inspection** to execute the configured five-case batch in an isolated workspace or validate custom inputs. The [application integration guide](docs/application_integration.md) lists the required inputs, reused preparation, and generated outputs.
 
+## Problem Statement 2 architecture
+
+The [location and dimensional verification design](docs/problem_statement_2.md) defines pixel-space and calibrated metric-space verification, evidence and uncertainty requirements, a proposed measurement report, and a validation roadmap. The current dataset supports pixel diagnostics. Physical measurements require qualified calibration and geometry.
+
+[System architecture](docs/architecture/ps2_system_architecture.svg) · [Camera and coordinates](docs/architecture/ps2_coordinate_systems.svg) · [Verification branches](docs/architecture/ps2_verification_workflow.svg) · [Application integration](docs/architecture/ps2_application_integration.svg)
+
 ## Current limitations
 
 Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence or absence ground truth. Approximate alignment and appearance change evidence do not establish part-level accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.

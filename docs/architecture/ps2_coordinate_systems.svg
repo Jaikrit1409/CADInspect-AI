@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 620" width="1050" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">Camera calibration and coordinate systems</title>
+  <desc id="desc">Transform direction, image domain and physical scale are recorded with each result. CAD model frame. Assembly datum frame. Camera frame. Metric plane frame. Undistorted photograph. Raw photograph. Metric observation prerequisites.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#63788e"/></marker></defs>
+  <rect width="1050" height="620" rx="24" fill="#f3f7fb"/>
+  <rect x="20" y="20" width="1010" height="580" rx="18" fill="#fff" stroke="#dbe5ee"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#142848">
+    <text x="48" y="62" font-size="28" font-weight="700">Camera calibration and coordinate systems</text>
+    <text x="48" y="89" font-size="15" fill="#4a617a">Transform direction, image domain and physical scale are recorded with each result.</text>
+    <g stroke="#63788e" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M338 174H380"/>
+      <path d="M670 174H712"/>
+      <path d="M857 223V250H525V292"/>
+      <path d="M670 340H712"/>
+      <path d="M380 340H338"/>
+      <path d="M193 389V422H525V455"/>
+    </g>
+    <g transform="translate(48 126)">
+      <rect width="290" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">CAD model frame</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Unit-bearing nominal points</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">CAD → assembly datum transform</text>
+    </g>
+    <g transform="translate(380 126)">
+      <rect width="290" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Assembly datum frame</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Physical axes and feature planes</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Extrinsics map datum → camera</text>
+    </g>
+    <g transform="translate(712 126)">
+      <rect width="290" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Camera frame</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Xc = R Xd + t, with positive depth</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Normalize by Zc before projection</text>
+    </g>
+    <g transform="translate(48 292)">
+      <rect width="290" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Metric plane frame</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Measured board or fixture points</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Rectified coordinates in mm</text>
+    </g>
+    <g transform="translate(380 292)">
+      <rect width="290" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Undistorted photograph</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Intrinsics map normalized rays to pixels</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Inverse plane homography gives X, Y</text>
+    </g>
+    <g transform="translate(712 292)">
+      <rect width="290" height="97" rx="12" fill="#e8f8f3" stroke="#287962"/>
+      <text x="14" y="21" fill="#287962" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Raw photograph</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Lens distortion in the forward model</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Correct it before planar measurement</text>
+    </g>
+    <g transform="translate(380 455)">
+      <rect width="622" height="97" rx="12" fill="#fff3dd" stroke="#9a601b"/>
+      <text x="14" y="21" fill="#9a601b" font-size="10" letter-spacing="1.1" font-weight="700">PROPOSED GATE</text>
+      <text x="14" y="46" font-size="17" font-weight="700">Metric observation prerequisites</text>
+      <text x="14" y="68" font-size="13.5" fill="#314a63">Require a known plane or metrically resolved multi-view / depth.</text>
+      <text x="14" y="85" font-size="13.5" fill="#314a63">Reject frame mismatch, off-plane pixels and unqualified extrapolation.</text>
+    </g>
+    <text x="48" y="582" font-size="14" fill="#4a617a">A single raw pixel defines a viewing direction. Depth requires an independent constraint.</text>
+  </g>
+</svg>
