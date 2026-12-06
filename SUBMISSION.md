@@ -30,7 +30,7 @@ The manifest, landmarks, and settings are tracked. Execution regenerates registr
 
 **Portable handoff.** Distribute the source at the submission revision with a separate, access-controlled ZIP containing the approved 20 files, preserving their relative paths. Include a SHA-256 manifest and the source revision with the ZIP. Recipients can extract it at the clone root and verify the hashes before running. Obtain permission to distribute the supplied data. A separate optional results ZIP can carry the verified Step 8, Step 9, and Step 10 directories with their original paths and hashes for checkpoint browsing. Keep both ZIPs, datasets, virtual environments, weights, and generated outputs outside Git.
 
-The execution inputs are present in the development workspace. A portable asset ZIP has not been produced. A recipient needs the original dataset and the saved preparation files before running a fresh clone.
+The execution inputs have been packaged in `CADInspect_Execution_Assets.zip` (64.65 MiB), containing 20 required files and a SHA-256 manifest. The archive has been successfully restored and verified in a fresh local clone. Distribution remains subject to dataset authorization.
 
 ## Reproduce
 
@@ -68,3 +68,79 @@ Across five photographs, the frozen inspection has 160 component-image records. 
 The CPU benchmark median was 178.48 seconds, with a largest child-process peak of 824.94 MiB. The one application integration run took 215.20 seconds. Both use dataset-specific preparation. The recorded regression result is 280 Python and four JavaScript tests passed.
 
 Independent detection generalization and metric measurement accuracy remain unverified. Custom uploads support structural input validation. The physical measurement architecture requires calibrated acquisition, datum geometry, nominal dimensions, tolerances, and qualified observations. [Evaluation methodology](docs/evaluation_and_benchmarking.md) · [PS2 design and roadmap](docs/problem_statement_2.md)
+
+## Final reproducibility verification
+
+Verified on December 6, 2026, using a separate local Git clone
+and an independently created Python 3.13.0 virtual environment.
+
+Source revision tested:
+`7c08bcad20668f561cf172d1fa1b42c06d4232c1`
+
+### Verification results
+
+| Check | Result |
+|---|---|
+| Python regression tests | 280 passed |
+| JavaScript geometry tests | 4 passed |
+| Original dataset integrity | 11/11 SHA-256 and size matches |
+| Restored execution assets | 20/20 SHA-256 and size matches |
+| Dependency verification | No broken requirements |
+| Dataset validation | 0 errors, 4 documented warnings |
+| Fresh-clone pipeline | 7/7 stages succeeded |
+| Pipeline runtime | 213.44 seconds |
+| Pipeline exit code | 0 |
+| Component records | 160 |
+| Non-timing inspection evidence | Exact match |
+| Case report schema validation | 5/5 passed |
+| Visualization artifacts | 22 |
+| Reporting artifacts | 8 |
+| Total generated output files | 1052 |
+
+Fresh-clone run ID:
+`2f13b25ab1d54a9ba2dc9713f22a371f`
+
+The inspection JSON files differ only in the classical matching
+feature_seconds and search_seconds execution timing fields.
+All remaining inspection data matches exactly.
+
+### Portable archives
+
+- CADInspect_Execution_Assets.zip: 64.65 MiB, 20 execution
+  files and one manifest.
+- CADInspect_Demo_Results.zip: 45.72 MiB, 36 result files
+  and one manifest.
+
+Both archives passed internal integrity and SHA-256 verification.
+Intermediate benchmark workspaces are excluded.
+
+The execution archive was restored successfully into a fresh clone.
+The pipeline ran without frozen final inspection predictions,
+reviewed annotations, downloaded AI models, or the original
+virtual environment.
+
+The execution still requires the packaged preparation artifacts
+and checked-in configuration and landmarks. Raw-data-only
+reproduction has not been established.
+
+Dataset and derived-image archives must remain access-controlled
+and must not be publicly redistributed without authorization.
+
+### Functional acceptance limitation
+
+The reproduced inspection contains:
+
+- PRESENT: 0
+- ABSENT: 0
+- UNCERTAIN: 138
+- NOT_ASSESSABLE: 22
+
+All five photo cases remain INCONCLUSIVE.
+Overall similarity is unavailable.
+
+Successful engineering reproduction does not establish reliable
+component presence or absence detection. The core recognition
+requirement remains unresolved.
+
+Problem Statement 2 is delivered as an architecture proposal,
+not an implemented dimensional measurement system.
