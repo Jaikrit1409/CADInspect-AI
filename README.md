@@ -96,6 +96,14 @@ The command reads the frozen Step 7D.3 inspection and saved projection masks. It
 
 The command verifies the frozen inspection and Step 8 visualizations, then writes case JSON reports, dataset totals, a manifest, and a human-readable summary to `outputs/step9/`. See the [reporting guide](docs/inspection_reporting.md) for the schema and conclusion rules.
 
+## Evaluate and benchmark
+
+```powershell
+.\.venv\Scripts\python.exe scripts/benchmark_inspection.py --repetitions 3
+```
+
+The command consolidates the frozen development evaluation and measures the CPU workflow in isolated run directories under `outputs/step10/`. See the [evaluation and benchmarking guide](docs/evaluation_and_benchmarking.md) for the comparison denominators, reused inputs, and reproduction commands.
+
 ## Current limitations
 
 Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence or absence ground truth. Approximate alignment and appearance change evidence do not establish part-level accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.
