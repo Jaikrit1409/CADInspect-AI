@@ -88,6 +88,14 @@ The bounded pilot uses the installed local Qwen3-VL vision model and existing CV
 
 The command reads the frozen Step 7D.3 inspection and saved projection masks. It uses the core Python environment and produces native-resolution overlays, legends, a reduced-resolution contact sheet, and a manifest with counts and hashes. See the [inspection visualization guide](docs/inspection_visualization.md) for the output layout and how to interpret the markings.
 
+## Generate inspection reports
+
+```powershell
+.\.venv\Scripts\python.exe scripts/generate_inspection_reports.py
+```
+
+The command verifies the frozen inspection and Step 8 visualizations, then writes case JSON reports, dataset totals, a manifest, and a human-readable summary to `outputs/step9/`. See the [reporting guide](docs/inspection_reporting.md) for the schema and conclusion rules.
+
 ## Current limitations
 
 Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence or absence ground truth. Approximate alignment and appearance change evidence do not establish part-level accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.
