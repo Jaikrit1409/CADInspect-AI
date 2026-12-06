@@ -79,6 +79,15 @@ The command writes per-photo evidence, provisional decisions, overlays and nativ
 
 The bounded pilot uses the installed local Qwen3-VL vision model and existing CV crop pairs. It exports separate AI observations, failures and a blank human annotation template. See the [local Ollama guide](docs/ollama_integration.md) for configuration, results and limitations. The CV workflow works without Ollama.
 
+## Visualize saved inspection results
+
+```powershell
+.\.venv\Scripts\python.exe scripts/visualize_inspection.py --all
+.\.venv\Scripts\python.exe scripts/visualize_inspection.py --case TestCase2 --opacity 0.5 --no-labels --output-dir outputs/step8_testcase2
+```
+
+The command reads the frozen Step 7D.3 inspection and saved projection masks. It uses the core Python environment and produces native-resolution overlays, legends, a reduced-resolution contact sheet, and a manifest with counts and hashes. See the [inspection visualization guide](docs/inspection_visualization.md) for the output layout and how to interpret the markings.
+
 ## Current limitations
 
 Matching dimensions do not establish registration. Zero-area records stay in the component catalog and carry no physical absence claim. The dataset contains no per-photo presence or absence ground truth. Approximate alignment and appearance change evidence do not establish part-level accuracy. Variants have no dedicated CAD assets or part-level labels. The dataset offers two complete reference groups, with substantial mask fragmentation documented in the Step 1 report.
