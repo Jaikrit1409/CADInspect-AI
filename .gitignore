@@ -13,6 +13,7 @@
 
 # Python and local environment
 .venv/
+/.venv-grounding-dino/
 venv/
 __pycache__/
 *.py[cod]
