@@ -144,3 +144,71 @@ requirement remains unresolved.
 
 Problem Statement 2 is delivered as an architecture proposal,
 not an implemented dimensional measurement system.
+
+---
+
+## Final development checkpoint
+
+The final implementation includes two inspection modes:
+
+- **CAD-only inspection:** CAD-conditioned localization,
+  structural analysis and conservative component decisions.
+- **Reference-assisted inspection:** Experimental visual
+  anomaly detection using a compatible reference photograph.
+
+### Final verification
+
+- 325 Python tests passed.
+- 4 JavaScript tests passed.
+- 10 manual dashboard acceptance checks passed.
+- All 19 protected baseline files verified.
+- All 96 reference-assisted component records reproduced.
+- Both Python dependency environments passed validation.
+
+### Launch the dashboard
+
+From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run dashboard\app.py --server.address 127.0.0.1 --server.port 8501
+
+## 5. Update the submission documentation
+
+```powershell
+@'
+
+## Final experimental extension
+
+The final development branch adds Grounding DINO
+localization experiments and a standalone
+reference-assisted anomaly inspection pipeline.
+
+The reference-assisted pipeline is integrated into
+the Streamlit dashboard and supports fresh execution,
+visualization and downloadable JSON reports.
+
+Final verification:
+
+- 329 automated tests passed.
+- 10/10 manual dashboard checks passed.
+- 19/19 protected baseline hashes matched.
+- 96/96 reference-assisted records reproduced.
+- Both dependency environments passed validation.
+
+Five significant visual anomalies and one
+alignment-sensitive anomaly were identified across
+the three supplied reference-compatible variants.
+
+These are visual anomaly measurements, not confirmed
+missing-component classifications.
+
+The original CAD-only recognition acceptance gate
+remains unmet. The reference-assisted extension is
+an experimental complementary inspection capability.
+
+Detailed results: docs/final_results.md.
+
+The previously verified execution and demonstration
+archives describe the protected engineering checkpoint.
+Updated final-branch packaging is a separate step.
+
