@@ -1,4 +1,4 @@
-﻿"""Run the isolated Grounding DINO Tiny smoke test with a pinned local snapshot."""
+"""Run the isolated Grounding DINO Tiny smoke test with a pinned local snapshot."""
 
 import argparse
 import ctypes
@@ -99,13 +99,15 @@ def render(tile, detections, crop, path):
     image.save(path)
 
 
-def infer(torch, model, processor, case, device):
+def infer(torch, model, processor, case, device, *, prompt=None, prepared_tile=None):
     key, src, crop, provenance = case
     with Image.open(RAW / src) as photo:
         size = photo.size
         crop = crop or (0, 0, *size)
-        tile = photo.crop(crop).convert("RGB")
-    inputs = processor(images=tile, text=PROMPT, return_tensors="pt").to(device)
+        tile = photo.crop(crop).convert("RGB") if prepared_tile is None else prepared_tile
+    if tile.size != (crop[2]-crop[0], crop[3]-crop[1]):
+        raise ValueError("Prepared tile dimensions differ from the native crop")
+    inputs = processor(images=tile, text=PROMPT if prompt is None else prompt, return_tensors="pt").to(device)
     if device == "cuda":
         torch.cuda.synchronize()
     started = perf_counter()
