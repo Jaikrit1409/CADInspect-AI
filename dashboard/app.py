@@ -11,7 +11,7 @@ if str(ROOT) not in sys.path:
 
 from dashboard.artifacts import ArtifactError, EVALUATION, EVALUATION_FILES, Repository
 from cadinspect.pipeline_runner import RUNS, discover_runs
-from dashboard import execution, views
+from dashboard import execution, views, reference_views
 
 
 SECTIONS = ("Overview", "Visual inspection", "Components", "Evaluation", "Downloads", "Run inspection")
@@ -47,6 +47,16 @@ def main(root=ROOT):
     checkpoint = Repository(root)
     st.title("CADInspect AI")
     st.sidebar.markdown("### Inspection workspace")
+
+    mode = st.sidebar.radio(
+        "Inspection mode",
+        ("CAD-only inspection", "Reference-assisted inspection"),
+        key="inspection_mode",
+    )
+
+    if mode == "Reference-assisted inspection":
+        reference_views.reference_section(root)
+        return
     completed = {key: value for key, value in discover_runs(root).items() if value["status"] == "succeeded"}
     source = st.sidebar.selectbox("Results source", ["saved", *completed], key="results_source",
                                   format_func=lambda key: "Saved checkpoint" if key == "saved"
