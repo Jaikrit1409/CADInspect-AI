@@ -1,4 +1,4 @@
-﻿# CADInspect AI — Final Technical Results
+# CADInspect AI — Final Technical Results
 
 ## Project overview
 

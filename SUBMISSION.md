@@ -211,4 +211,3 @@ Detailed results: docs/final_results.md.
 The previously verified execution and demonstration
 archives describe the protected engineering checkpoint.
 Updated final-branch packaging is a separate step.
-

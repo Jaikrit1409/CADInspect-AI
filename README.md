@@ -93,3 +93,46 @@ Some integration tests use saved local artifacts when those files are available.
 - Future work starts with independent acquisition and calibrated planar fixtures, then validated observed segmentation and physical measurements. The PS2 roadmap extends to calibrated 3D, multi-view inspection, and industrial validation.
 
 [Dataset analysis](docs/dataset_analysis.md) · [Registration](docs/image_registration.md) · [Frozen hybrid inspection](docs/hybrid_inspection.md) · [Visualization](docs/inspection_visualization.md) · [PS2 architecture](docs/problem_statement_2.md)
+
+---
+
+## Final development checkpoint
+
+CADInspect AI provides two inspection modes:
+
+- **CAD-only inspection:** CAD-conditioned localization,
+  structural analysis and conservative component decisions.
+- **Reference-assisted inspection:** Experimental visual
+  anomaly detection using a compatible reference photograph.
+
+### Final verification
+
+- 325 Python tests passed.
+- 4 JavaScript tests passed.
+- 10 manual dashboard acceptance checks passed.
+- 19 protected baseline files verified.
+- 96 reference-assisted component records reproduced.
+- Both Python dependency environments passed validation.
+
+### Dashboard
+
+Launch the dashboard from the repository root using:
+
+    .venv/Scripts/python.exe -m streamlit run dashboard/app.py
+
+Select the inspection mode using the sidebar.
+
+Reference-assisted inspection supports the three supplied
+photograph variants, fresh execution, annotated images,
+component filtering and downloadable JSON reports.
+
+### Results and limitations
+
+See [Final technical results](docs/final_results.md).
+
+The reference-assisted prototype identified five significant
+component-associated visual changes and one alignment-sensitive
+change across 96 component records.
+
+These results do not establish physical component absence.
+General CAD-only presence classification remains unresolved.
